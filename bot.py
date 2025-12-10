@@ -8,9 +8,24 @@ from aiogram.fsm.context import FSMContext
 from deep_translator import GoogleTranslator
 import asyncio
 
-BOT_TOKEN = "8447059971:AAFGcLR4k5OcBsKSiuEv70bUo8gtpxdF7vA"
+import os
+from dotenv import load_dotenv
 
-bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+# .env faylidan o'qish
+load_dotenv()
+
+# Tokenni environment variabledan olish
+BOT_TOKEN = os.getenv("BOT_TOKEN")  # Bu Render.com'dagi BOT_TOKEN ni o'qiydi
+
+# Agar environment variable bo'lmasa, hardcoded tokenni ishlatish (test uchun)
+if not BOT_TOKEN:
+    BOT_TOKEN = "8447059971:AAFGcLR4k5OcBsKSiuEv70bUo8gtpxdF7vA"
+
+bot = Bot(token=BOT_TOKEN)
+
+# BOT_TOKEN = "8447059971:AAFGcLR4k5OcBsKSiuEv70bUo8gtpxdF7vA"
+
+# bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher(storage=MemoryStorage())
 
 main_menu = ReplyKeyboardMarkup(
